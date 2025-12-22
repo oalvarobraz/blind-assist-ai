@@ -3,6 +3,8 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 from tqdm import tqdm
+import argparse
+import os
 
 from dataset import BlindDataset
 from model import CaptionModel
@@ -47,6 +49,13 @@ def train_one_epoch(model, dataloader, criterion, optimizer, device):
     return total_loss / len(dataloader)
 
 def main():
+    parser = argparse.ArgumentParser(description='Treinamento Blind Assist AI')
+    parser.add_argument('--save_dir', type=str, default='./checkpoints', 
+                        help='Diretório para salvar os checkpoints')
+    parser.add_argument('--epochs', type=int, default=10, help='Número de épocas')
+    args = parser.parse_args()
+
+    os.makedirs(args.save_dir, exist_ok=True)
     print(f"Iniciando treinamento no dispositivo: {DEVICE}")
     
     transform = transforms.Compose([
@@ -55,7 +64,7 @@ def main():
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
     ])
     
-    dataset = BlindDataset(root_dir='./data/raw', transform=transform)
+    dataset = BlindDataset(root_dir='./data/raw/MM-CELEBA-HQ/', transform=transform)
     dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=2)
     
     pad_token_id = dataset.tokenizer.pad_token_id
@@ -67,13 +76,14 @@ def main():
     criterion = nn.CrossEntropyLoss(ignore_index=pad_token_id)
     optimizer = optim.AdamW(model.parameters(), lr=LEARNING_RATE)
     
-    for epoch in range(EPOCHS):
+    for epoch in range(args.epochs):
         print(f"\nEpoch {epoch+1}/{EPOCHS}")
         avg_loss = train_one_epoch(model, dataloader, criterion, optimizer, DEVICE)
         print(f"Média da Loss na Época {epoch+1}: {avg_loss:.4f}")
         
         # Salvar checkpoint a cada época
-        torch.save(model.state_dict(), f"checkpoints/model_epoch_{epoch+1}.pth")
+        save_path = os.path.join(args.save_dir, f"model_epoch_{epoch+1}.pth")
+        torch.save(model.state_dict(), save_path)
         print("Checkpoint salvo!")
 
 if __name__ == "__main__":
