@@ -309,7 +309,7 @@ The model is able to capture:
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/seu-usuario/blind-assist-ai.git
+git clone https://github.com/oalvarobraz/blind-assist-ai.git
 cd blind-assist-ai
 ```
 
