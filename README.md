@@ -1,13 +1,13 @@
 # 👁️ Blind Assist AI: Neural Image Captioning & Text-to-Speech
 
-> **Status:** Concluído ✅  
-> **Arquitetura:** CNN (ResNet50) + Transformer Decoder  
-> **Inferência:** Beam Search (k=5) + Text-to-Speech  
-> **Aplicação:** Tecnologia Assistiva para Deficientes Visuais
+> **Status:** Completed ✅  
+> **Architecture:** CNN (ResNet50) + Transformer Decoder  
+> **Inference:** Beam Search (k=5) + Text-to-Speech  
+> **Application:** Assistive Technology for the Visually Impaired
 
-O **Blind Assist AI** é uma solução de Engenharia de Machine Learning focada em **acessibilidade**. O sistema utiliza Deep Learning para "enxergar" o mundo através de imagens e convertê-las em **áudio descritivo** para pessoas com deficiência visual.
+**Blind Assist AI** is a Machine Learning Engineering solution focused on **accessibility**. The system uses Deep Learning to "see" the world through images and convert them into **descriptive audio** for people with visual impairments.
 
-Diferente de implementações básicas, este projeto implementa uma arquitetura **Encoder-Decoder do zero**, conectando uma ResNet (Visão) a um Transformer (Linguagem) através de mecanismos de **Cross-Attention**, finalizando com um pipeline de inferência robusto que evita repetições e sintetiza voz.
+Unlike basic implementations, this project implements an **Encoder-Decoder architecture from scratch**, connecting a ResNet (Vision) to a Transformer (Language) through **Cross-Attention** mechanisms, and finishing with a robust inference pipeline that avoids repetition and synthesizes speech.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c?style=for-the-badge&logo=pytorch&logoColor=white)
@@ -16,82 +16,82 @@ Diferente de implementações básicas, este projeto implementa uma arquitetura 
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## 🗂️ Project Structure
 
 ```text
 blind-assist-ai/
 │
-├── checkpoints/         # Pesos do modelo treinado (.pth)
+├── checkpoints/         # Trained model weights (.pth)
 │
 ├── data/
 │   └── raw/             # Datasets
 │
 ├── src/
-│   ├── dataset.py       # Custom Dataset (Tokenização CLIP + Padding)
+│   ├── dataset.py       # Custom Dataset (CLIP Tokenization + Padding)
 │   ├── model.py         # CaptionModel (ResNet + Transformer)
-│   ├── train.py         # Loop de treinamento
-│   └── predict.py       # Inferência (Beam Search + TTS)
+│   ├── train.py         # Training loop
+│   └── predict.py       # Inference (Beam Search + TTS)
 │
-├── requirements.txt     # Dependências
+├── requirements.txt     # Dependencies
 │
-└── README.md           # Este arquivo
+└── README.md           # This file
 ```
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Technologies Used
 
 ### 🔹 Deep Learning
 
-- **PyTorch:** Framework principal de Deep Learning
-- **Torchvision:** ResNet50 pré-treinada
-- **Transformers (Native):** Implementação nativa do Transformer Decoder
+- **PyTorch:** Main Deep Learning framework
+- **Torchvision:** Pre-trained ResNet50
+- **Transformers (Native):** Native implementation of the Transformer Decoder
 
-### 🔹 Processamento de Linguagem
+### 🔹 Language Processing
 
-- **CLIP Tokenizer:** Vocabulário de ~49k tokens
-- **Beam Search:** Algoritmo de busca em feixe
-- **Repetition Penalty:** Penalização customizada
+- **CLIP Tokenizer:** Vocabulary of ~49k tokens
+- **Beam Search:** Beam search algorithm
+- **Repetition Penalty:** Custom penalty
 
 ### 🔹 Text-to-Speech
 
-- **gTTS (Google Text-to-Speech):** Síntese de voz
-- **pydub:** Manipulação de áudio
+- **gTTS (Google Text-to-Speech):** Speech synthesis
+- **pydub:** Audio manipulation
 
-### 🔹 Visualização & Análise
+### 🔹 Visualization & Analysis
 
-- **Matplotlib:** Visualizações
-- **Pillow:** Processamento de imagens
-- **NumPy:** Operações numéricas
-
----
-
-## 🧠 Sobre o Projeto
-
-### 🔹 Motivação
-
-A deficiência visual afeta milhões de pessoas globalmente. Este projeto demonstra como **Deep Learning** pode criar tecnologias assistivas que proporcionam maior **autonomia e independência**, permitindo que pessoas com deficiência visual "vejam" através de descrições auditivas.
-
-### 🔹 Aplicação Social
-
-**Casos de Uso:**
-- 🏠 **Navegação doméstica:** Identificar objetos e pessoas
-- 📸 **Redes sociais:** Descrever fotos de amigos e familiares
-- 🛒 **Compras:** Identificar produtos e embalagens
-- 🚶 **Mobilidade:** Descrever ambientes e obstáculos
-- 📚 **Educação:** Acessibilizar conteúdo visual
-
-**Impacto:**
-- ✅ Aumenta autonomia e independência
-- ✅ Reduz barreiras de acessibilidade
-- ✅ Promove inclusão digital
-- ✅ Melhora qualidade de vida
+- **Matplotlib:** Visualizations
+- **Pillow:** Image processing
+- **NumPy:** Numerical operations
 
 ---
 
-## 🏗️ Arquitetura do Modelo
+## 🧠 About the Project
 
-O sistema segue o paradigma **Encoder-Decoder com Cross-Attention**:
+### 🔹 Motivation
+
+Visual impairment affects millions of people worldwide. This project demonstrates how **Deep Learning** can create assistive technologies that provide greater **autonomy and independence**, allowing people with visual impairments to "see" through audio descriptions.
+
+### 🔹 Social Application
+
+**Use Cases:**
+- 🏠 **Home navigation:** Identifying objects and people
+- 📸 **Social media:** Describing photos of friends and family
+- 🛒 **Shopping:** Identifying products and packaging
+- 🚶 **Mobility:** Describing environments and obstacles
+- 📚 **Education:** Making visual content accessible
+
+**Impact:**
+- ✅ Increases autonomy and independence
+- ✅ Reduces accessibility barriers
+- ✅ Promotes digital inclusion
+- ✅ Improves quality of life
+
+---
+
+## 🏗️ Model Architecture
+
+The system follows the **Encoder-Decoder with Cross-Attention** paradigm:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -138,38 +138,38 @@ O sistema segue o paradigma **Encoder-Decoder com Cross-Attention**:
 
 ---
 
-## 🔍 Componentes Detalhados
+## 🔍 Detailed Components
 
-### 🔹 1. Visual Encoder (O Olho)
+### 🔹 1. Visual Encoder (The Eye)
 
 **Backbone: ResNet50**
-- Pré-treinada na ImageNet (1.4M imagens)
-- Extração de features sem a camada linear final
+- Pre-trained on ImageNet (1.4M images)
+- Feature extraction without the final linear layer
 - Output: `(Batch, 2048, 7, 7)` feature maps
 
 **Feature Projection:**
 ```python
-# Achatar features espaciais: (B, 2048, 7, 7) → (B, 49, 2048)
+# Flatten spatial features: (B, 2048, 7, 7) → (B, 49, 2048)
 features = features.flatten(2).permute(0, 2, 1)
 
-# Projetar para dimensão do Transformer
+# Project to the Transformer dimension
 features = linear_projection(features)  # (B, 49, 512)
 ```
 
-**Por que preservar informação espacial?**
-- Cada um dos 49 tokens representa uma região 32x32 da imagem original
-- O Transformer pode "focar" em regiões específicas via attention
+**Why preserve spatial information?**
+- Each of the 49 tokens represents a 32x32 region of the original image
+- The Transformer can "focus" on specific regions via attention
 
 ---
 
-### 🔹 2. Textual Decoder (O Cérebro)
+### 🔹 2. Textual Decoder (The Brain)
 
-**Tokenização:**
+**Tokenization:**
 - **Tokenizer:** CLIP (Contrastive Language-Image Pre-training)
-- **Vocabulário:** ~49.000 tokens
-- **Tokens especiais:** `<SOS>` (Start), `<EOS>` (End), `<PAD>`
+- **Vocabulary:** ~49,000 tokens
+- **Special tokens:** `<SOS>` (Start), `<EOS>` (End), `<PAD>`
 
-**Transformer Nativo:**
+**Native Transformer:**
 ```python
 decoder_layer = nn.TransformerDecoderLayer(
     d_model=512,
@@ -180,34 +180,34 @@ decoder_layer = nn.TransformerDecoderLayer(
 decoder = nn.TransformerDecoder(decoder_layer, num_layers=6)
 ```
 
-**Mecanismo de Cross-Attention:**
-- A cada palavra gerada, o decoder "olha" para regiões específicas da imagem
-- Attention weights indicam qual região foi relevante para cada palavra
-- Exemplo: "blond" → foca na região do cabelo
+**Cross-Attention Mechanism:**
+- For each generated word, the decoder "looks" at specific regions of the image
+- Attention weights indicate which region was relevant for each word
+- Example: "blond" → focuses on the hair region
 
 ---
 
-### 🔹 3. Pipeline de Inferência Avançado
+### 🔹 3. Advanced Inference Pipeline
 
 **Beam Search (k=5):**
 
-Em vez de escolher apenas a próxima palavra mais provável (Greedy Decoding), o Beam Search explora **5 caminhos simultâneos**:
+Instead of choosing only the most likely next word (Greedy Decoding), Beam Search explores **5 paths simultaneously**:
 
 ```
-Iteração 1:  <SOS> → [this, a, the, woman, man]
+Iteration 1:  <SOS> → [this, a, the, woman, man]
 
-Iteração 2:  this → [person, man, woman, girl, boy]
+Iteration 2:  this → [person, man, woman, girl, boy]
              a → [woman, man, person, girl, boy]
-             ... (mantém os 5 melhores)
+             ... (keeps the 5 best)
 
-Iteração N:  Score final de cada sequência completa
-             Seleciona a melhor
+Iteration N:  Final score of each complete sequence
+             Selects the best one
 ```
 
-**Vantagens:**
-- ✅ Frases mais coerentes globalmente
-- ✅ Evita escolhas "míopes" do greedy
-- ✅ Melhor qualidade de texto
+**Advantages:**
+- ✅ Globally more coherent sentences
+- ✅ Avoids the "short-sighted" choices of greedy decoding
+- ✅ Better text quality
 
 **Text-to-Speech (TTS):**
 
@@ -223,13 +223,13 @@ tts.save('descricao_audio.mp3')
 ## 📊 Dataset
 
 **CelebA (Celebrity Faces)**
-- 200k imagens de rostos de celebridades
-- Atributos faciais como labels
-- Adaptado para geração de descrições
+- 200k images of celebrity faces
+- Facial attributes as labels
+- Adapted for description generation
 
-### 🔹 Pré-processamento
+### 🔹 Pre-processing
 
-**Imagens:**
+**Images:**
 ```python
 transforms.Compose([
     transforms.Resize(256),
@@ -242,105 +242,105 @@ transforms.Compose([
 ])
 ```
 
-**Texto:**
-- Tokenização com CLIP Tokenizer
-- Padding dinâmico até max_length
-- Target shifting (professor forcing durante treino)
+**Text:**
+- Tokenization with the CLIP Tokenizer
+- Dynamic padding up to max_length
+- Target shifting (teacher forcing during training)
 
 ---
 
-## 🎯 Treinamento
+## 🎯 Training
 
 ### 🔹 Loss Function
 
-**Cross-Entropy Loss** com masking para padding:
+**Cross-Entropy Loss** with padding masking:
 
 ```python
 loss = nn.CrossEntropyLoss(ignore_index=PAD_TOKEN)
 ```
 
-### 🔹 Otimização
+### 🔹 Optimization
 
-**Técnicas Implementadas:**
+**Implemented Techniques:**
 - ✅ **Adam Optimizer:** lr=1e-4
-- ✅ **Gradient Clipping:** Evita explosão de gradientes (max_norm=5)
-- ✅ **Teacher Forcing:** Durante treino, usa ground truth como entrada
+- ✅ **Gradient Clipping:** Prevents exploding gradients (max_norm=5)
+- ✅ **Teacher Forcing:** During training, uses the ground truth as input
 - ✅ **Learning Rate Scheduling:** ReduceLROnPlateau
-- ✅ **Early Stopping:** Paciência de 5 épocas
+- ✅ **Early Stopping:** Patience of 5 epochs
 
 ---
 
-## 📈 Resultados
+## 📈 Results
 
-### 🔹 Exemplos de Predições
+### 🔹 Prediction Examples
 
 <table>
 <tr>
-<th>Imagem de Entrada</th>
-<th>Descrição Gerada (Beam Search k=5)</th>
-<th>Saída de Áudio</th>
+<th>Input Image</th>
+<th>Generated Description (Beam Search k=5)</th>
+<th>Audio Output</th>
 </tr>
 <tr>
 <td><img src="./assets/example1.jpeg" width="200"></td>
 <td><code>"this person has arched eyebrows... she has blond hair, pointy nose... she is young and smiling."</code></td>
-<td>🔊 <code>descricao_audio.mp3</code> gerado automaticamente</td>
+<td>🔊 <code>descricao_audio.mp3</code> generated automatically</td>
 </tr>
 <tr>
 <td><img src="./assets/example2.jpeg" width="200"></td>
 <td><code>"this woman has high cheekbones , and wavy hair . she wears lipstick . she is smiling . the person has big nose , bangs , brown hair..."</code></td>
-<td>🔊 <code>descricao_audio.mp3</code> gerado automaticamente</td>
+<td>🔊 <code>descricao_audio.mp3</code> generated automatically</td>
 </tr>
 </table>
 
-### 🔹 Capacidades do Modelo
+### 🔹 Model Capabilities
 
-O modelo é capaz de capturar:
+The model is able to capture:
 
-- ✅ **Detalhes físicos:** Cor de cabelo, formato de nariz, sobrancelhas
-- ✅ **Expressões:** Sorrindo, sério, pensativo
-- ✅ **Acessórios:** Óculos, chapéus, brincos
-- ✅ **Maquiagem:** Batom, sombra, delineador
-- ✅ **Idade e gênero:** Jovem, adulto, homem, mulher
+- ✅ **Physical details:** Hair color, nose shape, eyebrows
+- ✅ **Expressions:** Smiling, serious, thoughtful
+- ✅ **Accessories:** Glasses, hats, earrings
+- ✅ **Makeup:** Lipstick, eyeshadow, eyeliner
+- ✅ **Age and gender:** Young, adult, man, woman
 
 ---
 
-## ⚙️ Como Executar
+## ⚙️ How to Run
 
-### 1️⃣ Clone o repositório
+### 1️⃣ Clone the repository
 
 ```bash
 git clone https://github.com/seu-usuario/blind-assist-ai.git
 cd blind-assist-ai
 ```
 
-### 2️⃣ Instale as dependências
+### 2️⃣ Install the dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Baixe o dataset (opcional)
+### 3️⃣ Download the dataset (optional)
 
-Para treinar do zero:
+To train from scratch:
 
 ```bash
 https://www.kaggle.com/datasets/kashyapkvh/mm-celeba-hq-dataset
 ```
 
-### 4️⃣ Treine o modelo (opcional)
+### 4️⃣ Train the model (optional)
 
 ```bash
 python src/train.py --epochs 10 --save_dir ./checkpoints
 ```
 
-**Argumentos de treinamento:**
+**Training arguments:**
 ```bash
 python src/train.py \
   --epochs 20 \
   --save_dir ./checkpoints
 ```
 
-### 5️⃣ Execute inferência (Gerar descrição + áudio)
+### 5️⃣ Run inference (Generate description + audio)
 
 ```bash
 python src/predict.py \
@@ -349,33 +349,33 @@ python src/predict.py \
   --beam_width 5
 ```
 
-**O script irá:**
-1. ✅ Processar a imagem
-2. ✅ Gerar a legenda no terminal
-3. ✅ Salvar `descricao_audio.mp3` na raiz do projeto
+**The script will:**
+1. ✅ Process the image
+2. ✅ Print the caption in the terminal
+3. ✅ Save `descricao_audio.mp3` in the project root
 
 ---
 
-## 🎛️ Argumentos da Linha de Comando
+## 🎛️ Command-Line Arguments
 
 ### Train Script
 
-| Argumento | Descrição | Padrão |
+| Argument | Description | Default |
 |-----------|-----------|--------|
-| `--epochs` | Número de épocas | `10` |
-| `--save_dir` | Diretório para salvar checkpoints | `./checkpoints` |
+| `--epochs` | Number of epochs | `10` |
+| `--save_dir` | Directory to save checkpoints | `./checkpoints` |
 
 ### Predict Script
 
-| Argumento | Descrição | Padrão |
+| Argument | Description | Default |
 |-----------|-----------|--------|
-| `--image` | Caminho da imagem | - |
-| `--model_path` | Caminho do checkpoint | `checkpoints/best.pth` |
-| `--beam_width` | Largura do beam search | `5` |
+| `--image` | Path to the image | - |
+| `--model_path` | Path to the checkpoint | `checkpoints/best.pth` |
+| `--beam_width` | Beam search width | `5` |
 
 ---
 
-## 📦 Dependências Principais
+## 📦 Main Dependencies
 
 ```text
 # Deep Learning
@@ -404,92 +404,92 @@ matplotlib>=3.7.0
 
 ---
 
-## 🚀 Roadmap: Próximos Passos
+## 🚀 Roadmap: Next Steps
 
-### 🔹 1. App Mobile (React Native)
+### 🔹 1. Mobile App (React Native)
 
-- Interface para captura de fotos em tempo real
-- Botão de acessibilidade para ativar descrição
-- Integração com câmera do smartphone
-- Modo offline com modelo otimizado
+- Interface for real-time photo capture
+- Accessibility button to trigger the description
+- Integration with the smartphone camera
+- Offline mode with an optimized model
 
 ### 🔹 2. Attention Maps Visualization
 
-- Visualizar onde o modelo "focou" para gerar cada palavra
-- Heatmaps sobrepondo a imagem original
-- Análise de interpretabilidade do modelo
+- Visualize where the model "focused" to generate each word
+- Heatmaps overlaid on the original image
+- Model interpretability analysis
 
-### 🔹 3. Suporte Multilíngue
+### 🔹 3. Multilingual Support
 
-- Tradução automática da descrição para PT-BR
-- Síntese de voz em português
-- Tokenizer multilíngue (mBERT)
+- Automatic translation of the description into PT-BR
+- Speech synthesis in Portuguese
+- Multilingual tokenizer (mBERT)
 
-### 🔹 4. Detecção de Objetos + Captioning
+### 🔹 4. Object Detection + Captioning
 
-- Pipeline híbrido: YOLO → Detectar objetos → Descrever cena
-- Descrições mais estruturadas (lista de objetos + relações espaciais)
-- Exemplo: "Na esquerda há uma cadeira, no centro uma mesa..."
+- Hybrid pipeline: YOLO → Detect objects → Describe the scene
+- More structured descriptions (list of objects + spatial relationships)
+- Example: "On the left there is a chair, in the center a table..."
 
-### 🔹 5. Fine-Tuning com RLHF
+### 🔹 5. Fine-Tuning with RLHF
 
 - Reinforcement Learning from Human Feedback
-- Usuários avaliam qualidade das descrições
-- Modelo aprende preferências humanas
+- Users rate the quality of the descriptions
+- The model learns human preferences
 
 ---
 
-## ✅ Principais Aprendizados
+## ✅ Key Takeaways
 
-- **Arquitetura Encoder-Decoder:** Implementação completa de multimodalidade (visão + linguagem)
-- **Cross-Attention:** Mecanismo que permite o decoder "focar" em regiões da imagem
-- **Beam Search:** Inferência mais sofisticada que greedy decoding
-- **Teacher Forcing:** Técnica essencial para treinar modelos autoregressivos
-- **Gradient Clipping:** Crucial para estabilidade em Transformers
-- **Tecnologia Assistiva:** Aplicação prática de AI para impacto social positivo
-
----
-
-## 🎯 Conclusão
-
-O **Blind Assist AI** demonstra com sucesso a aplicação de **Deep Learning multimodal** para criar **tecnologia assistiva**, conectando visão computacional e processamento de linguagem natural.
-
-**Conquistas:**
-- ✅ Arquitetura Encoder-Decoder completa implementada do zero
-- ✅ Beam Search para geração de texto de alta qualidade
-- ✅ Pipeline end-to-end: Imagem → Texto → Áudio
-- ✅ Mecanismos de atenção para interpretabilidade
-
-**Impacto Social:**
-- 🌍 Potencial de melhorar a vida de milhões de pessoas com deficiência visual
-- 🤝 Tecnologia assistiva acessível e escalável
-- 📱 Base para aplicativos mobile de acessibilidade
-
-Este projeto serve como demonstração de como **Deep Learning** pode ser usado para resolver problemas reais de **acessibilidade e inclusão**, com potencial de impacto social significativo.
+- **Encoder-Decoder Architecture:** Complete multimodal implementation (vision + language)
+- **Cross-Attention:** Mechanism that lets the decoder "focus" on image regions
+- **Beam Search:** More sophisticated inference than greedy decoding
+- **Teacher Forcing:** Essential technique for training autoregressive models
+- **Gradient Clipping:** Crucial for stability in Transformers
+- **Assistive Technology:** Practical application of AI for positive social impact
 
 ---
 
-## 📌 Autor
+## 🎯 Conclusion
+
+**Blind Assist AI** successfully demonstrates the application of **multimodal Deep Learning** to build **assistive technology**, bridging computer vision and natural language processing.
+
+**Achievements:**
+- ✅ Complete Encoder-Decoder architecture implemented from scratch
+- ✅ Beam Search for high-quality text generation
+- ✅ End-to-end pipeline: Image → Text → Audio
+- ✅ Attention mechanisms for interpretability
+
+**Social Impact:**
+- 🌍 Potential to improve the lives of millions of people with visual impairments
+- 🤝 Accessible and scalable assistive technology
+- 📱 Foundation for mobile accessibility apps
+
+This project demonstrates how **Deep Learning** can be used to solve real **accessibility and inclusion** problems, with the potential for significant social impact.
+
+---
+
+## 📌 Author
 
 **Álvaro Braz**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alvaro-braz-cunha)
 
-Projeto desenvolvido para fins de **estudo, pesquisa e portfólio profissional em Deep Learning, Multimodalidade e Tecnologia Assistiva**.
+Project developed for **study, research and professional portfolio purposes in Deep Learning, Multimodality and Assistive Technology**.
 
 ---
 
-## 🙏 Agradecimentos
+## 🙏 Acknowledgments
 
-- **OpenAI CLIP:** Por tokenizer e embeddings multimodais
-- **PyTorch Team:** Framework excepcional
-- **gTTS:** Síntese de voz acessível
-- **Comunidade de Acessibilidade:** Por feedback sobre necessidades reais
-- **Vaswani et al. (2017):** Paper original "Attention is All You Need"
+- **OpenAI CLIP:** For the tokenizer and multimodal embeddings
+- **PyTorch Team:** An exceptional framework
+- **gTTS:** Accessible speech synthesis
+- **Accessibility Community:** For feedback on real needs
+- **Vaswani et al. (2017):** Original paper "Attention is All You Need"
 
 ---
 
-## 📚 Referências
+## 📚 References
 
 1. Vaswani, A., et al. (2017). Attention is All You Need. NeurIPS.
 2. Xu, K., et al. (2015). Show, Attend and Tell: Neural Image Caption Generation with Visual Attention. ICML.
@@ -498,12 +498,12 @@ Projeto desenvolvido para fins de **estudo, pesquisa e portfólio profissional e
 
 ---
 
-## ⚠️ Aviso Importante
+## ⚠️ Important Notice
 
-Este projeto é desenvolvido para fins **educacionais e de pesquisa**. Para uso em produção como tecnologia assistiva real, seria necessário:
+This project was developed for **educational and research** purposes. For production use as real assistive technology, the following would be required:
 
-- ✅ Validação extensiva com usuários com deficiência visual
-- ✅ Certificação de acessibilidade
-- ✅ Testes de robustez em diferentes condições
-- ✅ Considerações de privacidade e segurança
-- ✅ Otimização para dispositivos móveis
+- ✅ Extensive validation with visually impaired users
+- ✅ Accessibility certification
+- ✅ Robustness testing under different conditions
+- ✅ Privacy and security considerations
+- ✅ Optimization for mobile devices
